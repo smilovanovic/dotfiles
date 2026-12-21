@@ -9,12 +9,9 @@
 export XDG_CONFIG_HOME="$HOME/.config"
 
 
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 # export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
 export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
 
 export GOPATH="$HOME/go"
 export PATH="$PATH:$GOPATH/bin"

@@ -36,5 +36,5 @@ If a target already exists, Stow reports a conflict. Move the existing file away
 - Dry run: `stow -n -v -t ~ <package>`.
 - Unlink a package: `stow -D -t ~ <package>`.
 
-Tool configs and runtime state (tmux plugins, caches) are ignored via `.gitignore`.
+Runtime state written into stowed folders (tmux plugins, caches) is ignored via `.gitignore`.
 No secrets in this repo: it is public.

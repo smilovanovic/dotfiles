@@ -98,8 +98,32 @@ plugins=(
   zsh-uv-env
 )
 
+# skip the insecure-directory audit on every compinit (~10-20 ms)
+ZSH_DISABLE_COMPFIX=true
+
 # TODO: uncomment to reactivate oh-my-zsh
 source $ZSH/oh-my-zsh.sh
+
+# uv completion: cached to a file, regenerated only when the uv binary changes
+_uv_comp="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/_uv.zsh"
+if (( $+commands[uv] )); then
+  if [[ ! -s $_uv_comp || $commands[uv] -nt $_uv_comp ]]; then
+    mkdir -p "${_uv_comp:h}" && uv generate-shell-completion zsh >| "$_uv_comp"
+  fi
+  source "$_uv_comp"
+  # INFO: dirty hack to have uv autocomplete for files
+  _uv_run_mod() {
+      if [[ "$words[2]" == "run" && "$words[CURRENT]" != -* ]]; then
+          _arguments '*:filename:_files'
+      else
+          _uv "$@"
+      fi
+  }
+  compdef _uv_run_mod uv
+fi
+unset _uv_comp
+
+[[ -r /opt/homebrew/etc/bash_completion.d/az ]] && source /opt/homebrew/etc/bash_completion.d/az
 
 # User configuration
 
@@ -138,6 +162,7 @@ alias clear_nvim_lsp_log="cp /dev/null /Users/stefan/.local/state/nvim/lsp.log"
 alias zsh_startup="time ZSH_DEBUGRC=1 zsh -i -c exit"
 alias cat="bat"
 alias cl="clear"
+alias cpwd="pwd | tr -d '\n' | pbcopy"
 
 killport() {
 	for p in $(lsof -ti :$1); do
@@ -158,7 +183,13 @@ if [ -n "${ZSH_DEBUGRC+1}" ]; then
 fi
 
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/stefan/.cache/lm-studio/bin"
-# End of LM Studio CLI section
+# herdr: keep the tab named after the current directory
+if [[ -n $HERDR_TAB_ID ]] && (( $+commands[herdr] )); then
+  _herdr_tab_name() { herdr tab rename "$HERDR_TAB_ID" "${${PWD:t}:-/}" &>/dev/null &! }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook chpwd _herdr_tab_name
+  _herdr_tab_name
+fi
 
+# bun completions
+[ -s "/Users/stefan/.bun/_bun" ] && source "/Users/stefan/.bun/_bun"

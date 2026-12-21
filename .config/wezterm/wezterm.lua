@@ -94,6 +94,16 @@ config.keys = {
   },
 }
 
+-- herdr pane focus: WezTerm doesn't forward Cmd to apps, so translate
+-- ctrl+cmd+h/j/k/l into ctrl+alt+h/j/k/l, which herdr is bound to.
+for _, key in ipairs({ "h", "j", "k", "l" }) do
+  table.insert(config.keys, {
+    key = key,
+    mods = "CMD|CTRL",
+    action = wezterm.action.SendKey({ key = key, mods = "CTRL|ALT" }),
+  })
+end
+
 tabs.apply(config)
 -- panes.apply(config)
 

@@ -39,6 +39,8 @@ export OLLAMA_API_BASE=http://127.0.0.1:11434
 
 export PATH="$PATH:/Users/stefan/.nvm/versions/node/v22.17.1/bin"
 
+export PATH="$PATH:/Users/stefan/.cargo/bin"
+
 export PATH="$PATH:/opt/homebrew/Cellar/bash/5.3.9/bin"
 
 export PATH="$HOME/.dotnet/tools:$PATH"

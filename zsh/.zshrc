@@ -94,7 +94,6 @@ plugins=(
 	z
   fzf-tab
   # zsh-vi-mode
-  # nvm
   zsh-uv-env
 )
 
